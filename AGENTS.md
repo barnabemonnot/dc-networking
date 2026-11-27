@@ -21,9 +21,13 @@ you see fit.
 
 ## Rules Yann has set
 
-- **Kamil's node list stays out of this repo.** "kamil's note was kept from the
+- **The measured node list stays out of this repo.** It maps validators to the
+  machines they were seen on, and the note it came with "was kept from the
   public repo on purpose" (2026-11-25). Do not add the list, or anything per
   node from it. "aggregate figures can go in the repo" (2026-11-25).
+- **Whoever measured that list is not named in this repo.** Yann asked for that
+  on 2026-11-27. His words are not quoted here, because they hold the name.
+  Write "a measured node list", and ask Yann for it.
 - **Properties keep their origin tags.** "keep human dictated properties with a
   specific tag" (2026-11-25). The legend is in
   [`properties/README.md`](properties/README.md#origin-tags). Do not change what

@@ -1,6 +1,6 @@
 """The figures in machines of sections 9 and 10 of dispersal.py, under a measured node list.
 
-The node list maps validators to the peers they were seen on (Kamil Salakhiev's). It is not in
+The node list maps validators to the peers they were seen on. It is not in
 this repo and was kept out on purpose; only aggregates derived from it are published (Yann,
 2026-11-25). This script prints aggregates only: no peer keys, no validator indices, no rows.
 

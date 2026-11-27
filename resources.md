@@ -68,7 +68,7 @@ provenance: agent
 
 ## Kept out of this repo on purpose
 
-- **Kamil Salakhiev's list of nodes and the validators on them.** It is not public and must not be added, in whole or in part. Aggregate figures computed from it may go in (Yann, 2026-11-25). [`measured.py`](research/pq-aggregation/dispersed-assignment/sim/measured.py) computes them and prints aggregates only. Ask Yann for the list.
+- **A measured list of nodes and the validators on them.** It is not public and must not be added, in whole or in part, and whoever measured it is not named in this repo (Yann, 2026-11-27). Aggregate figures computed from it may go in (Yann, 2026-11-25). [`measured.py`](research/pq-aggregation/dispersed-assignment/sim/measured.py) computes them and prints aggregates only. Ask Yann for the list.
 
 ## How to read these from a sandbox
 

@@ -391,7 +391,7 @@ Three caveats that apply throughout:
 
 ### 35. Secrecy erodes over repeated duties, and anonymity at the network layer has so far failed on latency, a constraint that decoupling loosens
 
-- **Source:** https://ethresear.ch/t/25343/5 — kamilsa, 2026-07-16
+- **Source:** https://ethresear.ch/t/25343/5 — 2026-07-16
   > This means that even fairly low per message deanonymization attack accuracy gives limited protection when the same validator produces the message on a regular basis
 - **Source:** https://ethresear.ch/t/12698/1 — blagoj, 2022-05-22
   > However because of latency constraints we've come to a conclusion that this proposal is infeasible for the Ethereum consensus layer (at least not for any strong anonymity guarantees).
