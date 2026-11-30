@@ -8,6 +8,10 @@ he works on:
 — decoupled consensus on leanXMSS signatures, which is what this repo designs
 for. Tip as of 2026-11-26:
 [`1e9307b`](https://github.com/ethlabs-org/consensus-specs/commit/1e9307bb73a92c7262bc7e571bed1a87570a7832) (2026-11-25).
+On 2026-11-27 the tip is
+[`c015244`](https://github.com/ethlabs-org/consensus-specs/commit/c015244e397baf27b045bab5f53f06becb21de44),
+19 commits on. This page still reads `1e9307b`, and
+[what moved](#what-moved-by-2026-11-27) is listed below.
 
 **[`ethlabs-org/consensus-specs`, branch `decoupled-consensus`](https://github.com/ethlabs-org/consensus-specs/tree/decoupled-consensus/specs/_features/eip8453)**
 — the same finality gadget and available chain with BLS signatures. Tip as of
@@ -74,6 +78,16 @@ one encoding ([Where upstream differs](#where-upstream-differs)).
   different committees into the block's `proof`". Its encoding does not change
   while it can be included, "since the committees depend only on the epoch of
   the target".
+- **Fixed, and narrower than it looks: how proofs merge.** Read at `474a3a4`
+  (2026-11-27). A merge gives "one proof of the concatenation, in order, of the lists of statements" of its inputs ([`beacon-chain.md` L1449–L1450](https://github.com/ethlabs-org/consensus-specs/blob/474a3a424b84cd905e27e0d3186eae0478c7e6ef/specs/_features/pq/beacon-chain.md?plain=1#L1449-L1450)),
+  and a block's proof takes each attestation's statements by committee index.
+  A subnet's committees are 16 apart in that order. So, as the functions read,
+  two proofs whose committees interleave cannot share an attestation. Proofs of
+  four committees of one subnet each, 64 for a slot, then take all 16 places of
+  a block for one vote value (an agent's inference). The functions are a stand-in for a recursive proof, and leanVM's
+  merge unites and has no order. Upstream's `pq-dc` reads the same. The quotes,
+  the counts and the ways out are in the
+  [Weave draft](../research/pq-aggregation/weave/draft-v0.md#what-a-merge-can-do).
 - **Open: all of aggregation as a network protocol.** "*TODO*: Specify
   aggregator selection for head votes and FG attestations", and "*TODO*: Specify
   aggregate gossip messages, their proof wrappers and broadcast deadlines.
@@ -84,6 +98,34 @@ one encoding ([Where upstream differs](#where-upstream-differs)).
   staggered committee schedule."
 - **Open: pay.** Rewards for head votes are not specified, and nothing pays an
   aggregator.
+
+### What moved by 2026-11-27
+
+Francesco's `pq-dc` went from `1e9307b` to `c015244` in 19 commits, on
+2026-11-26 and 27. An agent read the list of commits, and of the diff only
+what `validator.md` and `beacon-chain.md` say about the previous target. The
+`decoupled-consensus` branch and upstream's `pq-dc` and `decoupled-consensus`
+had not moved.
+
+- **`fork-choice.md` is now three files** under `fork-choice/`:
+  `local-store.md`, `available-chain.md` and `finality-gadget.md`. The links on
+  this page to `fork-choice.md` are pinned to `1e9307b` and still open.
+- **A vote for the previous target is valid only with a pending pair.** "Only attestations for the current target of `state`, and for its previous target with a finality pair that names a pending justification of `state`, are valid" ([`validator.md` L460–L462](https://github.com/ethlabs-org/consensus-specs/blob/474a3a424b84cd905e27e0d3186eae0478c7e6ef/specs/_features/pq/validator.md?plain=1#L460-L462)).
+  At `1e9307b` such a vote without a pending pair was valid and had no effect.
+  So "current or previous target", on this page and in the notes that cite
+  it, is now one condition too wide.
+- **The validator guide now says how long an aggregate keeps its encoding.** "Its committee encoding stays valid while its target remains the current or the previous target, since the committees depend only on the epoch of the target" ([`validator.md` L1082–L1084](https://github.com/ethlabs-org/consensus-specs/blob/474a3a424b84cd905e27e0d3186eae0478c7e6ef/specs/_features/pq/validator.md?plain=1#L1082-L1084)).
+- **The rest, by the titles of the commits, is mostly the available chain:**
+  head vote admission, dynasties and snapshot rotation. Not read.
+- **The [Weave draft](../research/pq-aggregation/weave/draft-v0.md) reads
+  `474a3a4`,** one commit before `c015244`. That commit changes
+  `fork-choice/available-chain.md` only.
+- **By 2026-11-30 the branch is at
+  [`0f6a582`](https://github.com/ethlabs-org/consensus-specs/commit/0f6a582202ec5f981b58b1a20f6221038af75b44)**
+  (2026-11-28), 29 commits past `474a3a4`. A script finds every quote of the
+  Weave draft still in its file there. Nothing else of those commits is read;
+  by their titles they are about fork choice. Aggregator selection is still a
+  TODO on it.
 
 ### Upstream, and open pull requests
 
@@ -122,6 +164,29 @@ that day, at about 13:30 UTC:
 So upstream is where the EIP points and where the pull requests go, and
 Francesco's branches are where the spec was written this month (the agent's
 reading). The two [differ](#where-upstream-differs).
+
+**By 2026-11-30 upstream had moved.** An agent checked the tips that day and
+read one commit in part:
+
+- **Upstream's `pq` branch now has decoupled consensus on top of PQ.** Its tip
+  is [`241e84f`](https://github.com/ethereum/consensus-specs/commit/241e84f1906fe229cec7f2192acb8c9b172f7729)
+  (2026-11-29), which adds `specs/_features/eip8453/` to the branch that holds
+  PQ Gasper. The files have the layout of Francesco's, with `fork-choice/` in
+  the same three files.
+- **It says who aggregates FG attestations, which Francesco's branch leaves open.** "For FG attestations, the aggregators for committee `index` at its scheduled `slot` are the validators in `get_aggregation_committee(state, slot, index)`" ([`validator.md` L585–L586](https://github.com/ethereum/consensus-specs/blob/241e84f1906fe229cec7f2192acb8c9b172f7729/specs/_features/eip8453/validator.md?plain=1#L585-L586)).
+  That is PQ Gasper's draw, 4 aggregators by balance (`AGGREGATORS_PER_COMMITTEE`),
+  for each of a slot's 256 committees: 1,024 aggregators per slot, each on one
+  committee of about 390 validators (the agent's arithmetic). The aggregate
+  messages, both aggregate topics and the deadlines are TODOs there as well.
+  The [Weave draft](../research/pq-aggregation/weave/draft-v0.md#the-goal-and-the-two-baselines)
+  sets that count next to its own.
+- **`decoupled-consensus` is at `d36376e`** (2026-11-30): pull request 5806,
+  the lock rules, was merged that day. `pq-dc` has not moved.
+- **Three pull requests are open against `pq`,** seen by title only: 5896,
+  incentives rebased onto this spec; 5879, "PQ: experimental rotating committee geometries for measurement";
+  and 5872, "Drop leaf_index from XMSSAggregateStatement".
+- **Which branch is the reference now is Yann's call.** This page still names
+  Francesco's.
 
 Open pull requests against upstream `decoupled-consensus`, as of 2026-11-26.
 There is none against upstream `pq-dc`, and none against Francesco's branches:
