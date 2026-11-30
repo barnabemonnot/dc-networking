@@ -12,6 +12,7 @@ provenance: agent
 > - Background from public sources was added the same day, at Yann's request: three research subagents read consensus-specs, ethresear.ch and the Eth R&D Discord archive, and the oversight thread checked their notes and worked them into the properties as items tagged `external`. The notes and how they were checked are in [`background/`](background/README.md). The rows marked `external` under "Design space" come from there, and Yann has not seen them.
 > - On 2026-11-26 Yann answered three open points, and the oversight thread worked them in the same day. The reference spec is "the one francesco (fradamt) worked on this week", which an agent took to be the `pq-dc` branch of `ethlabs-org/consensus-specs` ([`specs/`](../../specs/README.md)). Asked whether that is the one, Yann answered "I think perhaps, but check also /ethereum/consensus specs"; upstream was read the same day, and [`specs/`](../../specs/README.md#where-upstream-differs) says where it differs. The five properties from public sources "sound good for now" and stay. And blobs are "a specific type of transaction", which is the first of the three readings in the blob note, with blob streaming as what may come. Nothing in sections 1 to 3 was recomputed for the reference spec.
 > - On 2026-11-27 Yann asked to "work on the aggregation protocol and it's properties". Section 4 and its [draft](weave/draft-v0.md) are the oversight thread's first draft of one. On 2026-11-30 he named it Weave, set its goal and two baselines, said that merges are off the critical path, and asked for a short page of his own inputs, which is [`weave/README.md`](weave/README.md). Nobody has reviewed either, and Yann has not read them line by line.
+> - On 2026-11-30 Yann also asked: "Can you put the formal model of pq aggregation into properties?" The Lean project and its note moved from `formal/` in this folder to [`properties/formal/`](../../properties/formal/README.md). Section 3 stays here as the topic's summary, and nothing in it changed but the paths.
 
 # PQ aggregation strategy
 
@@ -36,7 +37,7 @@ provenance: agent
 |---|---|---|---|
 | [Q26](../open_questions.md) | Dispersed aggregator assignment | Does giving each aggregator a different set of subnets buy fault tolerance at the same load, and how much? | [`dispersed-assignment/`](dispersed-assignment/README.md), reviewed |
 | [Q27](../open_questions.md) | Blobs for aggregate propagation | Can aggregates travel as blobs, instead of through a large-message broadcast such as SEACAST? | [`blob-propagation/`](blob-propagation/README.md), reviewed |
-| [Q28](../open_questions.md) | Formal framework | Exact definitions of the aggregation properties, so that strategies can be compared on them | [`formal/`](formal/README.md), reviewed, builds |
+| [Q28](../open_questions.md) | Formal framework | Exact definitions of the aggregation properties, so that strategies can be compared on them | [`properties/formal/`](../../properties/formal/README.md), reviewed, builds |
 | [Q29](../open_questions.md) | Weave, the aggregation protocol | What does one concrete protocol look like on the reference spec's shape, which properties does it keep, and how few aggregators does it need? | [`weave/`](weave/README.md), with [draft v0](weave/draft-v0.md), not reviewed |
 
 ## 1. Dispersed aggregator assignment
@@ -94,7 +95,7 @@ provenance: agent
   - **16 aggregates cover the slot when the merger picks them:** one layer. 16 taken at random from the 64 cover 44 subnets on average. After 16 of the 64 failed at random, 16 that cover everything still exist in 27 % of cases under the grid layers and 2 % under shuffled ones, against 96 % under the spec's layout.
   - **Not computed:** the exact value for shuffled layers, a lottery in place of an exact draw, and layers for other S and d than this example.
 
-**Proved in Lean** ([formal project](formal/README.md)).
+**Proved in Lean** ([formal project](../../properties/formal/README.md)).
 
 - **A share q of the aggregators is the least any assignment tolerates.** Each subnet left without a proof has k failed aggregators, and a failed aggregator accounts for at most d subnets, so t(q) ≥ k · (⌊q·S⌋ + 1) / d ≈ q·A. The redundant assignment sits at that floor, up to rounding to whole groups. Dispersal can only raise it. (Lean: `floor_bound`, `redundant_bound`.)
 - **Random failures cost the same under every assignment.** If each aggregator fails with probability p, independently, a subnet loses all its aggregators with probability p^k, and the expected loss is the same for every assignment with replication k. Dispersal changes which losses come together, and what an attacker who picks its targets can reach. (Lean: `prob_lost`, `expected_loss_uniform`.) In the example, the chance that finality breaks at p = 0.5 is 1.1 % under the plane against 2.2 %, and the two are equal at p = 0.7 (the note's script).
@@ -108,7 +109,7 @@ provenance: agent
   | Affine plane over GF(4): the aggregators are the lines of 4 parallel classes on a 4 × 4 grid | 12 (Lean: `affine_threshold`; also all 65,536 failure sets, enumerated by two independent scripts) | 1 subnet |
   | Random with the same d and k, 200 draws | 9 in 9 draws, 10 in 124, 11 in 67 (the note's script) | not measured |
 
-  The affine plane is at least as good at every number of failures. With 4, 8, 12 and 15 failed aggregators it loses at most 1, 2, 6 and 12 subnets, against 4, 8, 12 and 12 ([`formal/scripts/check_example.py`](formal/scripts/check_example.py)).
+  The affine plane is at least as good at every number of failures. With 4, 8, 12 and 15 failed aggregators it loses at most 1, 2, 6 and 12 subnets, against 4, 8, 12 and 12 ([`properties/formal/scripts/check_example.py`](../../properties/formal/scripts/check_example.py)).
 - **Why 12, without enumeration** (Lean: `affine_lost_le_five`). Count the survivors. Two lines of one class share no subnet and two lines of different classes share one. Among any 5 aggregators two are of the same class, so at most 9 pairs share a subnet, and the 5 cover at least 5·4 − 9 = 11 subnets. After 11 failures 5 aggregators survive, so at most 5 subnets are lost. The same count gives at most 6, 7, 9 and 12 lost after 12, 13, 14 and 15 failures, which is what the enumeration finds; those four are not in Lean.
   - In general, nothing a surviving aggregator covers is lost, and g survivors cover at least d·g − μ·X subnets, where two aggregators share at most μ subnets and X of the pairs among them share any. Lean has it without the uniform d and μ: the sizes of the survivors' coverage sets, minus the subnets that pairs of them share (`lost_card_add_le_of_survivors`).
   - Layers that each cut the subnets into disjoint coverage sets keep X small, because two aggregators of one layer share nothing. The bound says something only when few aggregators survive, so it settles small examples and not large scopes.
@@ -175,10 +176,10 @@ provenance: agent
 
 **The idea** (Yann, 2026-11-25). State the aggregation properties formally. The aim is exact definitions that make designs comparable and point to more robust ones, not a verified implementation.
 
-- **Where.** A project of its own first. Its likely long-term home is [EthLib](https://github.com/ethereum/EthLib), which has no PQ-DC spec yet.
+- **Where.** A project of its own first. Its likely long-term home is [EthLib](https://github.com/ethereum/EthLib), which has no PQ-DC spec yet. Since 2026-11-30 it sits with the properties it formalizes, in [`properties/formal/`](../../properties/formal/README.md) (Yann).
 - **Neighbour.** [verified-consensus](https://github.com/ethlabs-org/verified-consensus), which was `eth-consensus-lean` until a rename that Yann reported on 2026-11-26, proves a protocol with an available chain and a finality gadget correct against a network model that gives finality-gadget attestations a delay bound. Aggregation broadcast is the layer that would have to deliver such a bound.
 
-**Findings** (2026-11-25, [note](formal/README.md) and a Lake project in `formal/`, on Lean v4.36.0 and Mathlib v4.36.0, EthLib's pins; reviewed).
+**Findings** (2026-11-25, [note](../../properties/formal/README.md) and a Lake project, in `properties/formal/` since 2026-11-30, on Lean v4.36.0 and Mathlib v4.36.0, EthLib's pins; reviewed).
 
 - **It builds from clean sources.** The oversight thread ran `lake exe cache get && lake build` on a fresh copy: 2,076 jobs pass in about 20 s once the Mathlib cache is downloaded. The sources contain no `sorry` and no `native_decide`, and `#print axioms` on 42 of its theorems shows only `propext`, `Classical.choice` and `Quot.sound`.
 - **The model.** An assignment gives each aggregator a coverage set. A failure is a set of aggregators that publish nothing, which covers crashing, flooding, withholding and capture. A subnet is lost when all its aggregators fail. Votes are weights per subnet. The numbers of subnets, aggregators and votes stay parameters.

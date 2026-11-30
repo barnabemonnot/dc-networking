@@ -45,7 +45,7 @@ Baseline 0 is the [baseline of the properties](../../../properties/aggregation-b
 
 ### How few aggregators match baseline 1
 
-1. **One vote and faulty aggregators: 4 per vote, under any layout.** A vote is lost when all its aggregators are, so both figures depend on the aggregators per vote and on nothing else, which the [formal note](../formal/README.md) proves. Matching them takes 64 aggregators in baseline 1's shape and 256 leaf aggregators on the reference spec's. Weaving saves none of them.
+1. **One vote and faulty aggregators: 4 per vote, under any layout.** A vote is lost when all its aggregators are, so both figures depend on the aggregators per vote and on nothing else, which the [formal note](../../../properties/formal/README.md) proves. Matching them takes 64 aggregators in baseline 1's shape and 256 leaf aggregators on the reference spec's. Weaving saves none of them.
 
    | Aggregators per vote, on the reference spec's shape | Leaf aggregators | One chosen vote | No honest aggregator, a third faulty | Finality, at once |
    |---|---:|---:|---:|---:|
@@ -121,7 +121,7 @@ The reference spec and the proof system behind it differ here, and Weave depends
 | Leaf aggregators | 4 per unit, one in each of 4 tiers. 16 per subnet and 256 per slot | The `pq` spec's 4 per committee ([design note](../../pq-gasper/design.md)) |
 | Mergers | 16 per slot, 4 in each of 4 tiers. A merger takes 4 subnets, which is 16 units | leanVM merges up to 16 proofs in one step |
 | Merge | One that unites: raw signatures and up to 16 proofs go in, and one proof of all their signers comes out | leanVM ([above](#what-a-merge-can-do)). The reference spec's merge reads narrower |
-| Quarters | The four mergers of a tier split the 16 subnets into four quarters. Tier 1 takes the rows of the 4 × 4 grid of subnets, tier 2 the columns, and tiers 3 and 4 two families of diagonals | The dispersed assignment of [topic 1](../dispersed-assignment/README.md), in the example that the [formal note](../formal/README.md) proves |
+| Quarters | The four mergers of a tier split the 16 subnets into four quarters. Tier 1 takes the rows of the 4 × 4 grid of subnets, tier 2 the columns, and tiers 3 and 4 two families of diagonals | The dispersed assignment of [topic 1](../dispersed-assignment/README.md), in the example that the [formal note](../../../properties/formal/README.md) proves |
 | Selection | A public draw by effective balance, kept in the state a lookahead ahead, as the `pq` spec's aggregation committees are. Leaf aggregators come from their unit's committees, mergers from all validators | [Design note](../../pq-gasper/design.md). A private lottery stays in the [design space](../README.md#design-space) |
 | Timing | Vote in slot i, leaf proofs by its end, merged proofs in slot i+1, block of slot i+2 | [Requirements](../../../design/requirements.md) |
 
@@ -239,7 +239,7 @@ The names and definitions are those of [`properties/aggregation-broadcast.md`](.
 ## What the draft shows
 
 1. **v0 matches baseline 1 with 272 roles against 64, and weaving is not what brings that down.** One vote needs its 4 aggregators under any layout, and a slot of the reference spec has 4 times the votes. Weaving saves a quarter where finality is the measure: 48 aggregators for 64 in baseline 1's shape, and 12 mergers for 16 here ([above](#how-few-aggregators-match-baseline-1)).
-2. **The reference shape is Yann's example, at the merge level.** 16 subnets and 16 mergers, 4 subnets per merger and 4 mergers per subnet. That is the example that the [formal note](../formal/README.md) proves: grid tiers break at 12 silenced mergers, and equal tiers at 8.
+2. **The reference shape is Yann's example, at the merge level.** 16 subnets and 16 mergers, 4 subnets per merger and 4 mergers per subnet. That is the example that the [formal note](../../../properties/formal/README.md) proves: grid tiers break at 12 silenced mergers, and equal tiers at 8.
 3. **Inside a subnet, dispersing gains little: 92 against 88.** An attacker that wants a third of a slot takes whole subnets, and a subnet whose 16 aggregators are silent is lost under any layout. To gain, an aggregator's committees would have to lie on several subnets, and it would have to follow each of them, at 6,250 votes per slot.
 4. **The reference spec's merge has no room for this protocol.** Its stand-in keeps the order of its inputs, a block's proof goes by committee index, and a subnet's committees are 16 apart. So leaf proofs that hold the same positions on different subnets interleave and cannot share an attestation, and one slot's votes of one vote value take all 16 places of a block. leanVM's merge unites and has no order, and v0 is written for it. Either the spec's merge says the same, or a subnet's committees become neighbours, or aggregators prove one committee at a time.
 5. **Uniting every leaf costs merges and gives back two properties.** A merger has up to 64 proofs: 5 merges in 2 levels, 3.2 to 6.4 s on the benchmark machines and 11.0 to 20.0 s on a staking machine. In return no vote is displaced at a merge, and a censor needs all 4 aggregators of a unit or all 4 mergers of a subnet.
@@ -272,4 +272,4 @@ The names and definitions are those of [`properties/aggregation-broadcast.md`](.
 - **The secret regime,** pay, the aggregates of head votes, and upstream's variant, where committees rotate.
 - **The two ways to fit the spec's merge,** beyond the count of places. And of leanVM only the claims and the merge were read, not the prover.
 - **Whether fewer than 48 woven aggregators match baseline 1** in its own shape. No fewer than 38 can.
-- **Proofs.** Nothing here is in the [Lean project](../formal/README.md) except the 12 and the 8, which are its example.
+- **Proofs.** Nothing here is in the [Lean project](../../../properties/formal/README.md) except the 12 and the 8, which are its example.

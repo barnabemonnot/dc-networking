@@ -32,6 +32,28 @@ own file of properties:
 The list below predates the split and covers the whole p2p layer. Its
 properties are sorted into the two files as they are worked on.
 
+## Formal model
+
+*Added 2026-11-30 by an agent, at Yann's request:
+"Can you put the formal model of pq aggregation into properties?"
+Until then it was under `research/pq-aggregation/formal/`.*
+
+[`formal/`](formal/README.md) is a Lean 4 project that states the
+fault-tolerance side of [aggregation broadcast](aggregation-broadcast.md)
+exactly: which aggregator proves which subnets, which aggregators fail, and
+which votes are then left without a proof.
+
+- **What it has.** Aggregators that publish nothing, for any number of
+  subnets, aggregators and votes: what it takes to lose one vote or to stop
+  finality, failures at random, fallbacks and merge levels. Where the prose
+  file says "proved", the theorem is in this project, and the table in its
+  note names it and says how much of the sentence it proves.
+- **What it lacks.** Time, bytes, spam and selection; the censoring, Byzantine
+  and rational types of aggregator; and all of attestation broadcast.
+- **Whose it is.** An agent's, and no person has reviewed it. A property keeps
+  the tag it has in the prose file. The Lean statement of it is an agent's
+  reading.
+
 ## Origin tags
 
 *Added 2026-11-25 by an agent, at Yann's request: properties that a person

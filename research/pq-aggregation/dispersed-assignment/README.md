@@ -74,7 +74,7 @@ provenance: agent
 - Plane: any 4 live aggregators cover ≥ 10 subnets, any 5 cover ≥ 12, any 8 cover ≥ 14. Redundant: 4, 8, 8.
 - Your scratch numbers all reproduce: 8, 12, the 10/12 coverage, and the random histogram exactly (same draw method, different seed).
 - **Is 12 optimal?** The averaging ceiling says t ≤ 13. t = 13 would need every 4 aggregators to cover ≥ 11 subnets. Simulated annealing over k-regular assignments got stuck at a violation cost of 72–85 (the plane scores 48 and is not a local optimum of that walk either), and a CaDiCaL SAT encoding with the obvious symmetry breaking ran out of its 25-minute budget. Unresolved. A Glucose run was still going in the worker's orb when it reported, set to time out on its own; its outcome is not recorded here.
-- **The plane's 12 has two proofs.** The survivor count in Lean ([formal topic](../formal/README.md), `affine_threshold`), and Tanner's bound below, which gives 11.3 for 6 subnets and so 12.
+- **The plane's 12 has two proofs.** The survivor count in Lean ([formal topic](../../../properties/formal/README.md), `affine_threshold`), and Tanner's bound below, which gives 11.3 for 6 subnets and so 12.
 
 ### Same 16 aggregators, same load, finer subnets
 

@@ -84,7 +84,7 @@ def redundant_cover(role):
 
 
 def grid_cover(role):
-    """Role 4c + b covers a line of the c-th parallel class of the 4 x 4 grid (formal/scripts/check_example.py)."""
+    """Role 4c + b covers a line of the c-th parallel class of the 4 x 4 grid (properties/formal/scripts/check_example.py)."""
     c, b = divmod(role, 4)
     line = set()
     for u in range(16):

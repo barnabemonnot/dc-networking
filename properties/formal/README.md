@@ -5,10 +5,11 @@ date: 2026-11-25
 provenance: agent
 ---
 
-> **Provenance: agent.** Written 2026-11-25 by an agent, as topic 3 of the [PQ aggregation strategy](../README.md) workstream. It formalizes the draft definitions in `properties/aggregation-broadcast.md`, which are an agent's draft too. Yann has not reviewed either.
+> **Provenance: agent.** Written 2026-11-25 by an agent, as topic 3 of the [PQ aggregation strategy](../../research/pq-aggregation/README.md) workstream. It formalizes the draft definitions in [`aggregation-broadcast.md`](../aggregation-broadcast.md), which are an agent's draft too. Yann has not reviewed either.
 > - **Reviewed on integration** by the oversight thread, 2026-11-25. It built both versions from clean sources against the downloaded Mathlib cache (`lake build`: 2,076 jobs, about 20 s) and printed the axioms of 42 theorems: only `propext`, `Classical.choice` and `Quot.sound`.
-> - The prose changes of the section "Where the prose definitions had to change" are now applied to [`properties/aggregation-broadcast.md`](../../../properties/aggregation-broadcast.md), with two differences: "redundant" and "dispersed" stay next to λ, and the redundant formula stays an equality with its lower bound marked as the proved part.
+> - The prose changes of the section "Where the prose definitions had to change" are now applied to [`properties/aggregation-broadcast.md`](../aggregation-broadcast.md), with two differences: "redundant" and "dispersed" stay next to λ, and the redundant formula stays an equality with its lower bound marked as the proved part.
 > - One sentence is the oversight thread's: the one on `Examples.lean` under "Towards EthLib". So are the heading "Towards verified-consensus" and the line under it, written on 2026-11-26, after that repository was renamed.
+> - **Moved on 2026-11-30** from `research/pq-aggregation/formal/` to `properties/formal/`, at Yann's request: "Can you put the formal model of pq aggregation into properties?" The Lean sources are the same files, renamed and not edited, and in this note only links and this entry changed. The oversight thread built the project again from the moved files that day (`lake build`: 2,076 jobs).
 
 # Formal framework for PQ aggregation
 

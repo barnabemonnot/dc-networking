@@ -6,7 +6,7 @@ provenance: agent
 ---
 
 > **Provenance: agent.** Rewritten 2026-11-25 by an agent around a frame Yann set that day: safety and liveness as the two overarching properties; liveness as a matter of degree and chance; named types of aggregator (honest, rational, censoring, Byzantine); a network adversary measured by the machines it attacks at any given time, simplified to per slot; and DoS resilience as the property against it. The frame is Yann's. The wording of each definition is the agent's, and Yann has not reviewed it line by line.
-> - The definitions are prose on purpose: Yann asked to work on the formal properties without Lean for now. "Proved" marks a statement that is a theorem of the [formal framework](../research/pq-aggregation/formal/README.md), which models only aggregators that publish nothing.
+> - The definitions are prose on purpose: Yann asked to work on the formal properties without Lean for now. "Proved" marks a statement that is a theorem of the [formal framework](formal/README.md), which models only aggregators that publish nothing.
 > - Yann added the same day, after reading a first draft: today's p2p stack as the baseline to test against, the two regimes of DoS resilience (aggregators secret or known), delivery at three levels with fairness to proposers, CPU load and bandwidth as the load properties, and Sybil resilience of the topics.
 > - Everything marked "proposed" or "open" is the agent's suggestion, not a decision.
 > - The numbers under "Where we are" come from [aggregator selection](../research/pq-gasper/aggregator-selection.md) and the notes of the [workstream](../research/pq-aggregation/README.md). The bounds that the earlier version of this file listed are in the workstream index, section 1.
@@ -23,6 +23,7 @@ provenance: agent
 >   - **Blobs.** "blobs are a specific type of transaction", and "they are stored for say 2 weeks only", with a pointer to the blob streaming draft for "future improvements possible". It is under the third level of delivery, and the [blob note](../research/pq-aggregation/blob-propagation/README.md#5-blob-transactions-and-blob-streaming) reads the draft.
 > - On 2026-11-27 an agent added one item under Merge and one row under [What feeds this file](#what-feeds-this-file), both from the protocol draft that Yann named Weave on 2026-11-30 ([draft](../research/pq-aggregation/weave/draft-v0.md)). No property changed.
 > - On 2026-11-30 Yann named two baselines and a goal for an aggregation protocol. They are under [Baseline](#baseline-todays-p2p-stack) and, as Few aggregators, under [Performant](#performant), each in his words and tagged `human`. What the goal is taken to mean is the agent's, and is tagged so.
+> - On 2026-11-30 Yann also asked: "Can you put the formal model of pq aggregation into properties?" The Lean project moved from `research/pq-aggregation/formal/` to [`formal/`](formal/README.md), next to this file. Here only links changed, with one pointer under [Model](#model) and one in the last table. No property changed.
 
 # Aggregation broadcast
 
@@ -35,6 +36,8 @@ provenance: agent
 ## Model
 
 `human` (Yann, 2026-11-25) The number of subnets is not fixed. It follows from the aggregation strategy, so everything is stated in parameters.
+
+`agent` The part of this model that has aggregators which publish nothing is also stated in Lean, in [`formal/`](formal/README.md). The first table of its note says which Lean object stands for which term below, and its second table which theorem stands behind each "proved".
 
 ### Votes and time
 
@@ -396,7 +399,7 @@ Stated elsewhere in this repo, listed here so the line is complete:
 |---|---|
 | Dispersed aggregator assignment | DoS resilience; redundant work and merge under Performant |
 | Blobs for aggregate propagation | Bandwidth and latency under Performant; the three levels of delivery; no displacement and Sybil resilience on the propagation side |
-| Formal framework | Lean has aggregators that publish nothing: tolerances counted over a whole scope, random failures, the fallback. It does not have the per-slot budget or the censoring, Byzantine and rational types |
+| Formal framework, in [`formal/`](formal/README.md) since 2026-11-30 | Lean has aggregators that publish nothing: tolerances counted over a whole scope, random failures, the fallback. It does not have the per-slot budget or the censoring, Byzantine and rational types |
 | [Background from public sources](../research/pq-aggregation/background/README.md) | Every item tagged `external`: what consensus-specs, ethresear.ch and the Eth R&D Discord say about a property, and the properties they state that this file lacked |
 | [Reference spec](../specs/README.md) | Every item that says "reference spec": Francesco's `pq-dc` branch at `1e9307b`, which an agent took to be the spec Yann named on 2026-11-26. It settles the fork-choice question, and it leaves aggregator selection, the aggregate messages and their deadlines open. Upstream's `pq-dc` agrees on those points. Items that say "Not upstream" hold on Francesco's branch only ([comparison](../specs/README.md#where-upstream-differs)) |
 | [Blob streaming](../research/pq-aggregation/blob-propagation/README.md#5-blob-transactions-and-blob-streaming) | The third level of delivery, and Sybil resilience by tickets |
