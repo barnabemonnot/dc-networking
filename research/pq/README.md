@@ -46,7 +46,7 @@ provenance: agent
   - "We need POCs on the CL right now to see whether gossipsub is even viable".
 - **[Decoupled consensus](https://ethresear.ch/t/unblocking-faster-finality-with-decoupled-consensus/24527)**: a 512-member committee per slot; finality votes off the critical path.
 - **This repo**: finality votes in 4 s + 4 s units sized like today's attestation slot ([Q17](../fg/pipelined-units/README.md)).
-- **Also from ACDC #191**: Kamil Salakhiev's simulations keep 12-second slots with PQ signatures. Csaba offered help on p2p and pointed to [SEACAST](https://notes.ethereum.org/@cskiraly/seacast) for large-message propagation.
+- **Also from ACDC #191**: simulations reported there keep 12-second slots with PQ signatures. Csaba offered help on p2p and pointed to [SEACAST](https://notes.ethereum.org/@cskiraly/seacast) for large-message propagation.
 
 ## Arithmetic
 
