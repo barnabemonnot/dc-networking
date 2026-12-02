@@ -39,6 +39,7 @@ provenance: agent
 | [Q27](../open_questions.md) | Blobs for aggregate propagation | Can aggregates travel as blobs, instead of through a large-message broadcast such as SEACAST? | [`blob-propagation/`](blob-propagation/README.md), reviewed |
 | [Q28](../open_questions.md) | Formal framework | Exact definitions of the aggregation properties, so that strategies can be compared on them | [`properties/formal/`](../../properties/formal/README.md), reviewed, builds |
 | [Q29](../open_questions.md) | Weave, the aggregation protocol | What does one concrete protocol look like on the reference spec's shape, which properties does it keep, and how few aggregators does it need? | [`weave/`](weave/README.md), with [draft v0](weave/draft-v0.md), not reviewed |
+| [Q22](../open_questions.md) | Bucket coverage (Barnabé, 2026-12-02) | How many aggregators per bucket keep a round's votes aggregated with very high probability, given how stake and bandwidth sit on nodes? | [`bucket-coverage/`](bucket-coverage/README.md), toy model, not reviewed |
 
 ## 1. Dispersed aggregator assignment
 
