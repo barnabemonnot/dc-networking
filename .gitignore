@@ -3,3 +3,4 @@ deprecated/
 .DS_Store
 
 __pycache__
+.amp/portals/*

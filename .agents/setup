@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb for this repository. Runs once per fresh orb and again on
+# a stale snapshot, so every step skips work that is already done.
+#
+# Installs: numpy and PyYAML for the Python scripts, and elan, Lean and the
+# prebuilt Mathlib cache for the Lean model in properties/formal.
+# Not installed: Shadow and the Rust wbsim simulator (research/pq-gasper/gossipsub/sim),
+# which are built from patched sources and need a large machine; see that README.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+step() {
+  local name="$1"
+  shift
+  local start=$SECONDS
+  echo "==> $name"
+  "$@"
+  echo "<== $name ($((SECONDS - start)) s)"
+}
+
+apt_packages() {
+  local missing=()
+  for pkg in python3-numpy python3-yaml; do
+    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' || missing+=("$pkg")
+  done
+  if ((${#missing[@]})); then
+    sudo apt-get update -qq
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing[@]}"
+  else
+    echo "already installed"
+  fi
+}
+
+elan_install() {
+  if [[ -x "$HOME/.elan/bin/elan" ]]; then
+    echo "elan already installed"
+  else
+    # No default toolchain: lean-toolchain pins it.
+    curl --compressed -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+      | sh -s -- -y --default-toolchain none --no-modify-path
+  fi
+  # Login shells (Amp, services) get elan's PATH from ~/.bash_profile.
+  local marker="# elan (Lean toolchain manager)"
+  if ! grep -Fqx "$marker" "$HOME/.bash_profile" 2>/dev/null; then
+    printf '\n%s\nexport PATH="$HOME/.elan/bin:$PATH"\n' "$marker" >>"$HOME/.bash_profile"
+  fi
+}
+
+lean_formal() {
+  cd "$repo_root/properties/formal"
+  # Installs the toolchain from lean-toolchain if missing, clones the pinned
+  # Mathlib, and unpacks only the cache files that are not already present.
+  lake exe cache get
+  lake build
+}
+
+step "apt packages" apt_packages
+step "elan" elan_install
+export PATH="$HOME/.elan/bin:$PATH"
+step "Lean model (properties/formal)" lean_formal
